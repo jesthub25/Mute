@@ -1,0 +1,59 @@
+# =============================================
+#          MutePlugin Yapılandırması
+# =============================================
+
+# Otomatik Mute Sistemi
+auto-mute:
+  # true = sistem aktif, false = kapalı
+  enabled: true
+
+  # Yasaklı kelimeler listesi
+  # word: Tam eşleşme aranacak kelime (sadece tek başına yazıldığında tetiklenir)
+  # duration: Mute süresi (s=saniye, m=dakika, h=saat, d=gün — birleşik de olur: 1d12h)
+  # reason: Mute sebebi
+  words:
+    - word: "am"
+      duration: "12h"
+      reason: "Küfür"
+    - word: "orospu"
+      duration: "1d"
+      reason: "Ailevi Küfür"
+    - word: "sik"
+      duration: "1d"
+      reason: "Küfür"
+    - word: "piç"
+      duration: "12h"
+      reason: "Hakaret"
+    - word: "göt"
+      duration: "12h"
+      reason: "Küfür"
+    - word: "bok"
+      duration: "6h"
+      reason: "Küfür"
+
+# Yapay Zeka (AI) Bağlamsal Analiz
+# Claude API ile chat mesajlarını daha akıllıca analiz eder
+# Önce yerel filtre çalışır; AI yalnızca onun yakalayamadığı (s1k, p.i.ç gibi
+# gizlenmiş) kullanımlar için sorulur. Hata olursa yerel filtreyle devam edilir.
+ai:
+  # true = AI analizi aktif (api-key gerekli), false = sadece regex kullan
+  enabled: false
+  # Anthropic API anahtarınız (https://console.anthropic.com)
+  api-key: ""
+  # Kullanılacak Claude modeli
+  model: "claude-haiku-5-5"
+  # Saniye cinsinden AI yanıt zaman aşımı
+  timeout-seconds: 5
+
+# Mesajlar
+messages:
+  muted-notify: "&cSusturuldunuz! &fSebep: &c{reason} &f| Kalan Süre: &c{time}"
+  no-permission: "&cBu komutu kullanmak için yetkiniz yok!"
+  player-not-found: "&cOyuncu bulunamadı veya çevrimiçi değil!"
+  not-muted: "&cBu oyuncunun aktif bir mutesi yok!"
+  already-muted-replace: "&eOyuncunun önceki mutesi kaldırılıp yeni mute atıldı."
+  invalid-duration: "&cGeçersiz süre! Örnekler: 30s, 10m, 2h, 1d, 7d"
+  usage-mute: "&cKullanım: /mute <oyuncu> <süre> <sebep>"
+  usage-unmute: "&cKullanım: /unmute <oyuncu>"
+  usage-mutesebep: "&cKullanım: /mutesebep <oyuncu>"
+  usage-muteler: "&cKullanım: /muteler gui <oyuncu>"

@@ -1,0 +1,55 @@
+name: MutePlugin
+version: '${project.version}'
+main: com.muteplugin.MutePlugin
+# Zorunlu: olmazsa sunucu plugini "legacy" sayar ve GUI'deki 1.13+ materyaller hata verir
+api-version: '1.16'
+authors: [Jestron]
+description: Gelismis Mute Yonetim Sistemi
+
+commands:
+  mute:
+    description: Bir oyuncuyu susturur.
+    permission: muteplugin.mute
+    usage: /mute <oyuncu> <sure> <sebep>
+  unmute:
+    description: Muteli bir oyuncunun mutesini kaldirir.
+    permission: muteplugin.unmute
+    usage: /unmute <oyuncu>
+  mutesebep:
+    description: Muteli oyuncunun mute bilgilerini gosterir.
+    permission: muteplugin.sebep
+    usage: /mutesebep <oyuncu>
+  muteler:
+    description: Oyuncunun mute gecmisini GUI ile gosterir.
+    permission: muteplugin.gecmis
+    usage: /muteler gui <oyuncu>
+
+permissions:
+  muteplugin.mute:
+    description: /mute komutunu kullanma yetkisi.
+    default: op
+  muteplugin.unmute:
+    description: /unmute komutunu kullanma yetkisi.
+    default: op
+  muteplugin.sebep:
+    description: /mutesebep komutunu kullanma yetkisi.
+    default: op
+  muteplugin.gecmis:
+    description: /muteler gui komutunu kullanma yetkisi.
+    default: op
+  muteplugin.notify:
+    description: Mute/Unmute bildirimlerini gorur (yetkili bildirimleri).
+    default: op
+  muteplugin.bypass:
+    description: Mute sistemini atlama yetkisi.
+    default: op
+  muteplugin.admin:
+    description: Tum MutePlugin yetkilerini verir.
+    default: op
+    children:
+      muteplugin.mute: true
+      muteplugin.unmute: true
+      muteplugin.sebep: true
+      muteplugin.gecmis: true
+      muteplugin.notify: true
+      muteplugin.bypass: true

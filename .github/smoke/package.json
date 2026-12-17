@@ -1,0 +1,6 @@
+{
+  "name": "muteplugin-smoke",
+  "private": true,
+  "description": "Plugini gerçek sunucuda, gerçek oyuncu bağlantılarıyla dener",
+  "dependencies": { "mineflayer": "4.39.1" }
+}
