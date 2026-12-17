@@ -23,13 +23,23 @@ async function until (what, test, timeout = 20000) {
   throw new Error('Beklenen olmadı: ' + what)
 }
 
-async function startServer () {
+async function startServer (attemptsLeft = 2) {
   log = ''
   server = spawn(java, ['-Xmx1500M', '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-jar', serverJar, 'nogui'], { cwd: dir })
   const collect = data => { log += data; process.stdout.write(data) }
   server.stdout.on('data', collect)
   server.stderr.on('data', collect)
-  await until('sunucunun açılması', () => /Done \(/.test(log), 400000)
+  try {
+    await until('sunucunun açılması', () => /Done \(/.test(log), 150000)
+  } catch (e) {
+    // CI makinesinde sunucu bazen pluginler yüklenmeden takılıyor; plugin yüklendiyse hata gerçektir
+    if (attemptsLeft === 0 || log.includes('MutePlugin')) throw e
+    console.log('Sunucu pluginler yüklenmeden takıldı, yeniden deneniyor')
+    const exited = new Promise(resolve => server.once('exit', resolve))
+    server.kill('SIGKILL')
+    await exited
+    return startServer(attemptsLeft - 1)
+  }
   if (!/MutePlugin v[\d.]+ etkinleştirildi/.test(log)) throw new Error('Plugin etkinleşmedi')
 }
 
