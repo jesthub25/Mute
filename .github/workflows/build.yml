@@ -87,12 +87,18 @@ jobs:
         with:
           name: plugin
           path: plugin
-      - name: Release oluştur
+      - name: Jar'ı release'e ekle (release yoksa oluştur)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           test -f "plugin/MutePlugin-$VERSION.jar"
           awk -v v="## $VERSION" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" "plugin/MutePlugin-$VERSION.jar" \
-            --title "MutePlugin $VERSION" --notes-file notes.md
+          JAR="plugin/MutePlugin-$VERSION.jar"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # Release GitHub arayüzünden açılmış: jar'ı ve sürüm notlarını ekle
+            gh release upload "$GITHUB_REF_NAME" "$JAR" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "MutePlugin $VERSION" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "$JAR" --title "MutePlugin $VERSION" --notes-file notes.md
+          fi

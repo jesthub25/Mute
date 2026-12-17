@@ -27,4 +27,4 @@ Diğer yetkiler: `muteplugin.notify` (bildirimleri görür), `muteplugin.bypass`
 mvn package
 ```
 
-JDK 17 veya üzeri gerekir; jar `target/` içinde oluşur. Her push'ta GitHub Actions birim testlerini çalıştırır ve plugini 1.16.5 – 1.21.11 arası gerçek sunucularda botlarla dener. `v*` etiketi gönderilince testler geçerse release otomatik yayınlanır.
+JDK 17 veya üzeri gerekir; jar `target/` içinde oluşur. Her push'ta GitHub Actions birim testlerini çalıştırır ve plugini 1.16.5 – 1.21.11 arası gerçek sunucularda botlarla dener. GitHub'da `v1.1.0` gibi bir etiketle release açıldığında, testler geçerse jar ve sürüm notları otomatik eklenir.
