@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, jar-export]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -102,3 +102,22 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" "$JAR" --title "MutePlugin $VERSION" --notes-file notes.md
           fi
+
+  export:
+    if: github.ref == 'refs/heads/jar-export'
+    needs: [build, smoke]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: plugin
+          path: out
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f out/*.jar
+          git commit -m "Test edilen jar"
+          git push origin HEAD:jar-export
